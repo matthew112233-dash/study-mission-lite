@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1b1d23">
+    <title>Study Mission Lite</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="planner">
+      <header class="planner-header">
+        <div class="planner-toolbar">
+          <time id="current-datetime" class="current-datetime" aria-label="Current local date and time"></time>
+          <button class="theme-toggle" id="theme-toggle" type="button">Use light mode</button>
+        </div>
+        <p class="eyebrow">YOUR STUDY PLANNER</p>
+        <h1>Study Mission Lite</h1>
+        <p class="subtitle">One task at a time. You’ve got this.</p>
+      </header>
+
+      <form class="task-form" id="task-form">
+        <div class="field">
+          <label for="task-name">Task name</label>
+          <input
+            id="task-name"
+            name="task-name"
+            type="text"
+            placeholder="e.g. Review biology notes"
+            autocomplete="off"
+          >
+        </div>
+        <div class="field due-field">
+          <label for="due-date">Due date</label>
+          <input id="due-date" name="due-date" type="date">
+        </div>
+        <div class="field due-time-field">
+          <label for="due-time">Due time</label>
+          <input id="due-time" name="due-time" type="time">
+        </div>
+        <button type="submit">Add task</button>
+      </form>
+
+      <section class="task-section" aria-labelledby="tasks-heading">
+        <div class="list-header">
+          <h2 id="tasks-heading">Your tasks</h2>
+          <div
+            class="task-progress"
+            id="task-progress"
+            role="progressbar"
+            aria-label="Task completion"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+            aria-valuetext="0 of 0 done"
+          >
+            <div class="task-progress-fill" id="task-progress-fill"></div>
+            <span class="task-progress-label" id="task-progress-label">0%</span>
+          </div>
+          <p id="task-count" aria-live="polite">0 of 0 done</p>
+        </div>
+        <ul class="task-list" id="task-list"></ul>
+        <p class="empty-state" id="empty-state">Your task list is clear. Add a task to get started.</p>
+      </section>
+    </main>
+  </body>
+</html>
